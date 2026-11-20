@@ -21,11 +21,11 @@
   "sperrgrund_mapping": {
     "Sperrung Bau": ["Bauliche Gründe", "Baumaßnahme/baulicher Grund"],
     "Sperrung Personal Pflege": ["Personalmangel Pflege", "Personalmangel"],
-    "Sperrung Sonstiges Pflege": ["Sonst. Gründe Pflege"],
+    "Sperrung Sonstiges Pflege": ["Sonst. Gründe Pflege", "Wahlleist. 1-Bett-Zi.", "Wahlleistung"],
     "Sperrung ärztliches Personl": ["Personalmangel Ärzte"],
     "Sperrung Isolation": ["Isolation"],
     "Sperrung Feiertag": ["Feiertagsschließung"],
-    "Begleitperson": ["Wahlleist. 1-Bett-Zi.", "Wahlleistung", "Begleitperson"]
+    "Begleitperson": ["Begleitperson"]
   },
   "sperrgrund_default_kategorie": "Sperrung Sonstiges Pflege",
   "sperrung_spalten": [
