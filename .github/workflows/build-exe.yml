@@ -36,4 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create latest --repo ${{ github.repository }} --title "Belegungsuebersicht (neuester main-Stand)" --notes "Automatisch gebaut von main @ ${{ github.sha }}. Nutzung: EXE ins Projektverzeichnis legen (neben config/, input/, output/) und starten – Dialog per Doppelklick, sonst CLI, z. B. Belegungsuebersicht.exe --modus letzte-woche" dist/Belegungsuebersicht.exe --clobber
+          if (gh release view latest --repo ${{ github.repository }} 2>$null) {
+            gh release delete latest --repo ${{ github.repository }} --yes
+          }
+          gh release create latest --repo ${{ github.repository }} --title "Belegungsuebersicht (neuester main-Stand)" --notes "Automatisch gebaut von main @ ${{ github.sha }}. Nutzung: EXE ins Projektverzeichnis legen (neben config/, input/, output/) und starten – Dialog per Doppelklick, sonst CLI, z. B. Belegungsuebersicht.exe --modus letzte-woche" dist/Belegungsuebersicht.exe
