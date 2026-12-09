@@ -1,0 +1,39 @@
+name: Windows-EXE bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten + PyInstaller installieren
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: EXE bauen (onefile)
+        run: pyinstaller --onefile --name Belegungsuebersicht belegung.py
+
+      - name: Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Belegungsuebersicht-exe
+          path: dist/Belegungsuebersicht.exe
+
+      - name: Release "latest" aktualisieren
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create latest --repo ${{ github.repository }} --title "Belegungsuebersicht (neuester main-Stand)" --notes "Automatisch gebaut von main @ ${{ github.sha }}. Nutzung: EXE ins Projektverzeichnis legen (neben config/, input/, output/) und starten – Dialog per Doppelklick, sonst CLI, z. B. Belegungsuebersicht.exe --modus letzte-woche" dist/Belegungsuebersicht.exe --clobber

@@ -97,6 +97,39 @@ zentralen Server läuft das Skript ohne Dialog per Kommandozeile, z. B. cron:
 0 7 * * 1  cd /pfad/belegungsbericht && python belegung.py --modus letzte-woche --input /pfad/input --output /pfad/output
 ```
 
+## Windows-EXE bauen (Zielrechner ohne Python)
+
+Die EXE wird mit PyInstaller gebaut und liegt danach in `dist/`. Sie ist
+plattformgebunden (Windows-EXE nur auf Windows bauen) und braucht auf dem
+Zielrechner kein Python.
+
+**Automatisch (empfohlen):** Jeder Push auf `main` baut über GitHub Actions
+`.github/workflows/build-exe.yml` eine Windows-EXE. Download: im Repo unter
+*Actions* das Artefakt `Belegungsuebersicht-exe` des neuesten Laufs, oder
+unter *Releases* der Release `latest`.
+
+**Lokal (Build-Rechner braucht Python 3.10+):**
+
+```
+pip install -r requirements.txt pyinstaller
+pyinstaller --onefile --name Belegungsuebersicht belegung.py
+# Ergebnis: dist\Belegungsuebersicht.exe  (Windows)  bzw.  dist/Belegungsuebersicht  (Linux/macOS)
+```
+
+**Nutzung der EXE:** Die EXE ins Projektverzeichnis legen, sodass sie neben
+`config/` liegt (`input/` und `output/` werden dort automatisch angelegt):
+
+```
+Wochenübersicht\
+  Belegungsuebersicht.exe
+  config\stations.json
+  input\    <- KIS-Exporte des Tages hier hinein
+  output\   <- fertige PDFs landen hier
+```
+
+Start: Doppelklick (Dialog) oder Konsole:
+`Belegungsuebersicht.exe --modus letzte-woche`
+
 ## Aufbau
 
 ```
