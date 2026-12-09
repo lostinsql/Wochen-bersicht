@@ -33,6 +33,7 @@ class TagesZeile:
 class StationBlock:
     label: str
     aufgestellt: int | None
+    unterzeile: str | None = None
     zeilen: list = field(default_factory=list)
 
 
@@ -97,7 +98,7 @@ def build_bericht(config: Config, scan: dict, start: dt.date, ende: dt.date, sub
     sperrungen = scan.get("sperrungen", {})
 
     # Stationen aus Config plus ggf. unbekannte Stationen aus den Daten
-    blocks = {st.label: StationBlock(label=st.label, aufgestellt=st.aufgestellte_betten) for st in config.stations}
+    blocks = {st.label: StationBlock(label=st.label, aufgestellt=st.aufgestellte_betten, unterzeile=st.unterzeile) for st in config.stations}
     extra = {}
 
     def _block_fuer(raw_station: str) -> StationBlock:

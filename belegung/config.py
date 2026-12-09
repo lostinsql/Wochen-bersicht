@@ -10,6 +10,7 @@ class Station:
     label: str
     source_stations: list
     aufgestellte_betten: int | None
+    unterzeile: str | None = None
 
 
 @dataclass
@@ -42,6 +43,7 @@ def load_config(path: str | Path) -> Config:
             label=s["label"],
             source_stations=[str(x) for x in s.get("source_stations", [s["label"]])],
             aufgestellte_betten=s.get("aufgestellte_betten"),
+            unterzeile=s.get("unterzeile"),
         )
         for s in raw["stations"]
     ]

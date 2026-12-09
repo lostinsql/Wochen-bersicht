@@ -81,7 +81,10 @@ BGL-Abr.-Arten, das Sperrgrund-Mapping und die ausgeschlossenen Sperrgründe.
 Über `logo_path` (relativ zum Projektordner, z. B.
 `250213_deutsches_herzzentrum_logo_farbig_digital.png`) wird das Logo oben
 rechts in der PDF platziert; fehlt die Datei, wird die PDF ohne Logo erstellt.
-Anpassungen dort wirken sich auf alle Berichte aus.
+Anpassungen dort wirken sich auf alle Berichte aus. Optionales Feld
+`"unterzeile"` je Station (z. B. `"unterzeile": "ICU"`): wird in der PDF in
+der Zeile unterhalb der Stationsbezeichnung ausgegeben (aktuell bei CCC,
+Station 2.3 und Station 3.3 gesetzt).
 
 ## Übertragung auf andere Rechner / späterer Server
 

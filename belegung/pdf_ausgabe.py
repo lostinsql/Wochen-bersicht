@@ -75,6 +75,7 @@ def _is_gesamt(block) -> bool:
 
 class _GesamtBlock:
     label = "Gesamt"
+    unterzeile = None
 
     def __init__(self, zeilen):
         self.zeilen = zeilen
@@ -98,7 +99,10 @@ def _table_for(blocks) -> Table:
             cells = []
             for j, c in enumerate(row):
                 if j == 0 and i == 0 and c != "":
-                    cells.append(Paragraph(str(c), _style_label))
+                    text = str(c)
+                    if getattr(block, "unterzeile", None):
+                        text = f"{text}<br/>{block.unterzeile}"
+                    cells.append(Paragraph(text, _style_label))
                 else:
                     cells.append(_cell(c) if not isinstance(c, Paragraph) else c)
             data.append(cells)
